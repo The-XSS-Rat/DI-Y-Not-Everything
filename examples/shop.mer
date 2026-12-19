@@ -1,0 +1,21 @@
+# This one is refused on purpose: OrdersDB only lives in Brussels.
+site Brussels { rack x4 { switch x2 cisco, server x10 } }
+site Ghent = copy of Brussels
+
+database OrdersDB in Brussels
+service Payments outside
+
+service Orders x4 across racks {
+  needs OrdersDB, Payments
+  ok becomes queued when Payments down
+  queued becomes ok when Payments back
+}
+
+screen Checkout {
+  shows cart, total
+  button Pay calls Orders
+  when Orders queued: "Order received, payment follows"
+}
+
+promise Checkout works when any rack down
+promise Checkout works when Brussels down, within 60s

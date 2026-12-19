@@ -1,0 +1,21 @@
+# The fix: OrdersDB gets a copy in Ghent.
+site Brussels { rack x4 { switch x2 cisco, server x10 } }
+site Ghent = copy of Brussels
+
+database OrdersDB in Brussels, Ghent
+service Payments outside
+
+service Orders x4 across racks {
+  needs OrdersDB, Payments
+  ok becomes queued when Payments down
+  queued becomes ok when Payments back
+}
+
+screen Checkout {
+  shows cart, total
+  button Pay calls Orders
+  when Orders queued: "Order received, payment follows"
+}
+
+promise Checkout works when any rack down
+promise Checkout works when Brussels down, within 60s
