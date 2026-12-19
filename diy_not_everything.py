@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Meridian: describe a system once, promise what must survive, check it.
+"""DI-Y-Not-Everything: describe a system once, promise what must survive, check it.
 
-An early start. It parses a .mer file, checks the promises against a simple
+An early start. It parses a .diy file, checks the promises against a simple
 placement model, and draws text wireframes. See README.md for the model.
 """
 
@@ -10,7 +10,7 @@ import sys
 from dataclasses import dataclass, field
 
 
-class MeridianError(Exception):
+class CompileError(Exception):
     pass
 
 
@@ -74,7 +74,7 @@ class Parser:
             if kind == "newline":
                 line += 1
             elif kind == "bad":
-                raise MeridianError(f"line {line}: unexpected character {match.group()!r}")
+                raise CompileError(f"line {line}: unexpected character {match.group()!r}")
             elif kind != "skip":
                 self.tokens.append((match.group(), line))
         self.pos = 0
@@ -88,7 +88,7 @@ class Parser:
         return self.tokens[min(self.pos, len(self.tokens) - 1)][1]
 
     def fail(self, message, line=None):
-        raise MeridianError(f"line {line or self.line}: {message}")
+        raise CompileError(f"line {line or self.line}: {message}")
 
     def peek(self):
         return self.tokens[self.pos][0] if self.pos < len(self.tokens) else None
@@ -434,12 +434,12 @@ def wireframes(system):
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 1:
-        print("usage: meridian.py FILE.mer", file=sys.stderr)
+        print("usage: diy_not_everything.py FILE.diy", file=sys.stderr)
         return 2
     try:
         with open(argv[0], encoding="utf-8") as handle:
             system = parse(handle.read())
-    except (OSError, UnicodeDecodeError, MeridianError) as error:
+    except (OSError, UnicodeDecodeError, CompileError) as error:
         print(f"{argv[0]}: {error}", file=sys.stderr)
         return 2
 

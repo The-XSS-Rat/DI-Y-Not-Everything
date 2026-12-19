@@ -1,18 +1,18 @@
-# Meridian
+# DI-Y-Not-Everything
 
 Describe a system once, from the racks to the screens, and promise what must
 survive a failure. The compiler checks every promise. If one can't be kept, it
 doesn't compile, and it tells you why.
 
 **Status: an early start.** Parsing, promise checking and text wireframes work.
-Most of the outputs below are still to be built. Meridian is a working name.
+Most of the outputs below are still to be built.
 
 ## Try it
 
 Needs Python 3.9 or newer. No dependencies.
 
 ```bash
-python3 meridian.py examples/shop.mer
+python3 diy_not_everything.py examples/shop.diy
 ```
 
 ```
@@ -24,7 +24,7 @@ Broken promise: Checkout works when Brussels down
 The fixed version compiles and draws a wireframe for each thing that can fail:
 
 ```bash
-python3 meridian.py examples/shop-fixed.mer
+python3 diy_not_everything.py examples/shop-fixed.diy
 ```
 
 Run the tests:
